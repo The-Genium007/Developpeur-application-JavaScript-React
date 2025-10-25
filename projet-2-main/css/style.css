@@ -1,0 +1,565 @@
+/****** General ***********/
+* {
+    font-family: 'Raleway', sans-serif;
+}
+
+:root {
+    --main-color: #0065FC;
+    --main-bg-color: #F2F2F2;
+    --filter-bg-color: #DEEBFF;
+}
+
+.fa-solid {
+    color: var(--main-color);
+}
+
+body {
+    display: flex;
+    justify-content: center;
+}
+
+.main-container {
+    width: 100%;
+    max-width: 1440px;
+    padding: 0 3.125rem;
+    box-sizing: border-box;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+    transition: color 0.4s ease;
+}
+
+a:hover {
+    color: var(--main-color);
+}
+
+a:active {
+    color: var(--main-color);
+}
+
+.section-title {
+    margin: 0;
+    font-size: 22px;
+}
+
+.card {
+    background-color: white;
+    border-radius: 20px;
+    padding: 0.3125rem;
+    filter: drop-shadow(0px 3px 15px rgba(0, 0, 0, 0.1));
+}
+
+.card img {
+    object-fit: cover;
+}
+
+.card-title {
+    font-size: 16px;
+    margin: 0.25rem 0;
+}
+
+.card-subtitle {
+    margin: 0.25rem 0;
+}
+
+.euro {
+    font-weight: 700;
+}
+
+.neutral-star {
+    color: var(--main-bg-color)
+}
+
+.info-icon-border {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border: 2px solid var(--main-bg-color);
+    border-radius: 50%;
+    font-size: 14px;
+}
+
+.mobile {
+    display: none !important;
+}
+
+/****** Menu *******/
+header {
+    height: 79px;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    justify-content: space-between;
+}
+
+.logo img {
+    height: 19px;
+    padding: 1.875rem 3.125rem 1.875rem 0;
+}
+
+.menu {
+    display: flex;
+    gap: 4.25rem;
+}
+
+.btn-menu {
+    padding-top: 0.9375rem;
+    transition: border-top 50ms ease;
+}
+
+.btn-menu:hover {
+    border-top: 2px solid var(--main-color);
+    color: var(--main-color);
+}
+
+.btn-menu:active {
+    border-top: 2px solid var(--main-color);
+    color: var(--main-color);
+}
+
+/****** Filtre ******/
+.filtre-container {
+    display: flex;
+    flex-direction: column;
+    gap: 1.875rem;
+    padding-bottom: 1.875rem;
+}
+
+.filtre-container .info {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+}
+
+.search-bar form {
+    height: 49px;
+    display: flex;
+    align-items: center;
+}
+
+.search-bar i {
+    height: 100%;
+    width: 50px;
+    background-color: var(--main-bg-color);
+    border-top: 2px solid var(--main-bg-color);
+    border-bottom: 2px solid var(--main-bg-color);
+    border-left: 0;
+    border-right: 0;
+    border-top-left-radius: 0.9375rem;
+    border-bottom-left-radius: 0.9375rem;
+    color: #000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.search-bar input {
+    height: 100%;
+    border-top: 2px solid var(--main-bg-color);
+    border-bottom: 2px solid var(--main-bg-color);
+    border-left: 0;
+    border-right: 0;
+    font-weight: bold;
+    font-size: 1.125rem;
+    text-align: center;
+}
+
+.search-bar button {
+    height: 100%;
+    color: #fff;
+    background-color: var(--main-color);
+    border-top: 2px solid var(--main-color);
+    border-bottom: 2px solid var(--main-color);
+    border-left: 0;
+    border-right: 0;
+    font-weight: bold;
+    font-size: 1.125rem;
+    border-top-right-radius: 0.9375rem;
+    border-bottom-right-radius: 0.9375rem;
+    padding: 0 1.5rem;
+    cursor: pointer;
+}
+
+.search-bar button i {
+    width: auto;
+    height: auto;
+    color: #fff;
+    border: 0;
+    background-color: transparent;
+}
+
+.filtre {
+    display: flex;
+    gap: 0.9375rem;
+    font-weight: bold;
+}
+
+.btn-filter {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.625rem;
+    width: fit-content;
+    height: 3.125rem;
+    border: 2px solid var(--main-bg-color);
+    border-radius: 1.5625rem;
+    padding: 0 1.1875rem;
+    transition: background-color 0.4s ease;
+}
+
+.btn-filter:hover {
+    background-color: var(--filter-bg-color);
+    color: #000;
+}
+
+.btn-filter:active {
+    background-color: var(--filter-bg-color);
+    color: #000;
+}
+
+/****** Hebergements And Populaires ***********/
+.hebergements-and-populaires {
+    display: flex;
+    justify-content: space-between;
+}
+
+.hebergements-and-populaires section {
+    background-color: var(--main-bg-color);
+    border-radius: 20px;
+    padding: 1.875rem;
+    box-sizing: border-box;
+}
+
+/****** Hebergements ***********/
+.hebergements {
+    width: 65%;
+}
+
+.hebergements-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 1.875rem;
+    padding-top: 1.875rem;
+}
+
+.hebergements-container a {
+    width: calc(33.333% - 20px);
+}
+
+.hebergements-container .card {
+    max-height: 200px;
+}
+
+.hebergements-container .card img {
+    width: 100%;
+    max-height: 124px;
+    border-top-left-radius: 20px;
+    border-top-right-radius: 20px;
+}
+
+.hebergements-container .card .card-content {
+    padding: 0 10px 10px 10px;
+}
+
+.hebergements-more {
+    display: block;
+    font-weight: bold;
+    margin-top: 1.875rem;
+}
+
+
+/****** Populaires ***********/
+.populaires {
+    width: 32%;
+}
+
+.populaires-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.populaires-cards .card {
+    display: flex;
+    margin-top: 2.0625rem;
+}
+
+.populaires-cards img {
+    width: 33%;
+    height: 136px;
+    border-top-left-radius: 20px;
+    border-bottom-left-radius: 20px;
+}
+
+.populaires-cards .card-content {
+    width: 67%;
+    padding-left: 0.9375rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-sizing: border-box;
+}
+
+.populaires-cards .card-title {
+    margin-top: 0.625rem;
+    margin-bottom: 0.25rem;
+}
+
+.populaires-cards .card-subtitle {
+    margin: 0;
+}
+
+.populaires-cards .card-rating {
+    margin-bottom: 0.3125rem;
+}
+
+/****** Acitivité ***********/
+.activites-container {
+    padding: 1.875rem;
+}
+
+.activites {
+    display: flex;
+    justify-content: space-between;
+    gap: 1.875rem;
+}
+
+.activites a {
+    width: 25%;
+}
+
+.card-activity {
+    height: 100%;
+    max-height: 439px;
+    width: 100%;
+    overflow: hidden;
+    padding: 0;
+    box-shadow: 0 3px 15px rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: column;
+}
+
+.card-activity img {
+      width: 100%;
+      height: 85%;
+      object-fit: cover;
+}
+
+.card-activity h3 {
+    padding: 0 1rem;   
+}
+
+
+/******* Pied de page ********/
+footer {
+    padding-top: 1.875rem;
+}
+
+.footer-container {
+    background-color: var(--main-bg-color);
+    display: flex;
+    flex-direction: row;
+    padding: 1.25rem;
+    gap: 0.9375rem;
+}
+
+.footer-column {
+    flex-grow: 1;
+}
+
+.footer-column ul{
+    list-style: none;
+    padding: 0;
+}
+
+.footer-column ul li {
+  margin-bottom: 0.9375rem;
+}
+
+
+/* Le code ci-dessous correspond à la version responsive uniquement */
+
+/****** Media queries ***********/
+/* Medium devices (tablets, less/equal than 1024px) */
+@media (max-width: 1024px) {
+    .hebergements-and-populaires {
+        flex-direction: column;
+    }
+
+    .hebergements {
+        width: 100%;
+    }
+
+    .populaires {
+        width: 100%;
+        margin-top: 3.125rem;
+    }
+
+    .populaires-cards {
+        display: flex;
+        flex-direction: row;
+        justify-content: space-between;
+    }
+
+    .populaires-cards a {
+        width: 30%;
+    }
+
+    .populaires-cards .card-title {
+        font-size: 14px;
+    }
+
+    .populaires-cards .card-subtitle {
+        font-size: 13px;
+    }
+
+    .card-activity {
+        height: 270px;
+    }
+    
+    .card-activity img {
+        height: 70%;
+    }
+
+}
+
+/* Small devices (phones, less than 768px) */
+@media (max-width: 767.98px) {
+    body {
+        margin: 0;
+    }
+
+    .mobile {
+        display: block !important;
+    }
+
+    .desktop {
+        display: none !important;
+    }
+
+    .main-container {
+            width: 100%;
+            max-width: 767.98px;
+            padding: 0;
+        }
+    
+    header {
+        flex-direction: column;
+        align-items: center;
+        height: auto;
+        padding-bottom: 2rem;
+    }
+
+    .menu {
+        width: 100%;
+        height: 36px;
+        align-items: center;
+        gap: 0;
+    }
+
+    .btn-menu {
+        width: 50%;
+        height: 100%;
+        padding-top: auto;
+        text-align: center;
+        border-bottom: 2px solid var(--main-bg-color);
+    }
+    
+    .btn-menu:hover {
+        border-top: 0;
+        border-bottom: 2px solid var(--main-color);
+    }
+    
+    .btn-menu:active {
+        border-top: 0;
+        border-bottom: 2px solid var(--main-color);
+    }
+
+    .logo img {
+        padding: 1.875rem 3.125rem 1.875rem 3.125rem;
+    }
+
+    .filtre-container {
+        padding: 1.5rem;
+    }
+
+    .search-bar form {
+        border-top: 2px solid var(--main-bg-color);
+        border-bottom: 2px solid var(--main-bg-color);
+        border-radius: 9375rem;
+    }
+
+    .search-bar input {
+        width: 70%;
+    }
+
+    .search-bar button {
+    border: 2px solid var(--main-color);
+    border-radius: 0.9375rem;
+    padding: 0;
+    width: 50px;
+    height: 50px;
+    cursor: pointer;
+    box-shadow: 0px 4px 4px 0px rgba(0, 0, 0, 0.25);
+    }
+
+    .filtre {
+        flex-wrap: wrap;
+    }
+
+    .filtre p {
+        width: 100%;
+    }
+
+    .filtre a {
+        gap: 0.5rem;
+        width: 35%;
+    }
+
+    .hebergements-and-populaires {
+        flex-direction: column-reverse;
+    }
+
+    .hebergements-and-populaires section {
+        border-radius: 0;
+    }
+    
+    .hebergements-and-populaires section:first-child {
+        background-color: #fff;
+    }
+
+    .populaires-cards {
+        flex-direction: column;
+        
+    }
+
+    .populaires-cards a {
+        width: auto;
+    }
+
+    .hebergements-container {
+        flex-direction: column;
+        
+    }
+
+    .hebergements-container a {
+        width: auto;
+    }
+
+    .activites {
+        flex-direction: column;
+    }
+
+    .activites a {
+        width: auto;
+    }
+
+    .footer-container {
+        flex-direction: column;
+    }
+}

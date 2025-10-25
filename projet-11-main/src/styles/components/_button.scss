@@ -1,0 +1,15 @@
+@use '../abstracts/variables' as *;
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 1rem;
+  border-radius: $radius-sm;
+  border: 1px solid transparent;
+  background: $primary-color;
+  color: white;
+  cursor: pointer;
+}
+
+.btn--secondary { background: $secondary-color; }

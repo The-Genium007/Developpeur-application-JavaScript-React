@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Manrope:wght@200..800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.1/css/all.min.css">
+    <title>Les Petits Plats</title>
+</head>
+<body>
+    <header>
+        <h1>Les Petits Plats <i class="fa-regular fa-circle-dot"></i></h1>
+        <h2>CHERCHEZ PARMI PLUS DE 1500 RECETTES <br>
+            DU QUOTIDIEN,SIMPLES ET DÉLICIEUSES</h2>
+            <div class="search-bar">
+                    <input type="search" id="searchInput" placeholder="Rechercher une recette, un ingrédient, ...">
+                    <button id="mainSearchButton"><i class="fa-solid fa-magnifying-glass"></i></button>
+            </div>
+    </header>
+    <main>
+        <div class="filter-bar" id="filterContainer">
+            <div class="filter">
+                <div class="dropdown-menu">
+                    <div class="dropdown" id="ingredientsDropdown" data-type="ingredients">
+                        <div class="dropdown-header" id="ingredientsToggle">
+                            <span>Ingrédients</span>
+                            <span class="arrow"><i class="fa-solid fa-chevron-down"></i></span>
+                        </div>
+                    
+                        <div class="dropdown-body">
+                            <div class="search-container">
+                                <input type="search" class="filter-search-input" placeholder="Rechercher...">
+                                <button class="search-button"><i class="fa-solid fa-magnifying-glass"></i></button>
+                            </div>
+                            <ul class="dropdown-list">
+                            </ul>
+                        </div>        
+                    </div>
+                    <div class="dropdown" id="appareilsDropdown" data-type="appareils">
+                        <div class="dropdown-header" id="appareilsToggle" data-type="appareils">
+                            <span>Appareils</span>
+                            <span class="arrow"><i class="fa-solid fa-chevron-down"></i></span>
+                        </div>
+                    
+                        <div class="dropdown-body">
+                            <div class="search-container">
+                                <input type="search" class="filter-search-input" placeholder="Rechercher...">
+                                <button class="search-button"><i class="fa-solid fa-magnifying-glass"></i></button>
+                            </div>
+                            <ul class="dropdown-list">
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="dropdown" id="ustensilesDropdown" data-type="ustensiles">
+                        <div class="dropdown-header" id="ustensilesToggle" data-type="ustensiles">
+                            <span>Ustensiles</span>
+                            <span class="arrow"><i class="fa-solid fa-chevron-down"></i></span>
+                        </div>
+                    
+                        <div class="dropdown-body">
+                            <div class="search-container">
+                                <input type="search" class="filter-search-input" placeholder="Rechercher...">
+                                <button class="search-button"><i class="fa-solid fa-magnifying-glass"></i></button>
+                            </div>
+                            <ul class="dropdown-list">
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="recipes-counter">
+                    <p id="counterRecipes"></p>
+                </div>
+            </div>
+            <div class="filter-tag" id="filterTag">
+                <!-- Les tags des filtres sélectionnés apparaîtront ici -->
+                 
+            </div>
+        </div>
+
+        <div class="recipes-grid" id="recipesContainer">
+            <!-- Les recettes seront affichées ici -->
+        </div>
+    </main>
+    <script type="module" src="script/app.js"></script>
+</body>
+</html>

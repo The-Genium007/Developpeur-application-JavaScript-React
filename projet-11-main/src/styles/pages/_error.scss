@@ -1,0 +1,32 @@
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+.container {
+    text-align: center;
+    h2 {
+    color: $secondary-color;
+    font-size: 288px;
+        margin: 0;
+    }
+    p {
+        color: $secondary-color;
+    font-size: 36px;
+    }
+    a{
+        color: $text-color;
+        text-decoration: underline;
+        &:hover {
+            text-decoration: none;
+        }
+    }
+    
+}
+
+@include mq-down('md') {
+    .container h2 { font-size: 160px; }
+    .container p { font-size: 24px; }
+}
+@include mq-down('sm') {
+    .container h2 { font-size: 96px; }
+    .container p { font-size: 18px; }
+}

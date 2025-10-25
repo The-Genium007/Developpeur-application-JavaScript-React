@@ -1,0 +1,13 @@
+.root-flex {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.root-flex main {
+  flex: 1 1 auto;
+}
+
+footer {
+  margin-top: auto;
+}

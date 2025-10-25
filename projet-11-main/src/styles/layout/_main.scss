@@ -1,0 +1,17 @@
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+main { 
+  padding-block: $spacing-4;
+ }
+
+.page {
+  max-width: $container-max;
+  margin-inline: auto;
+  padding-inline: $spacing-2;
+}
+
+@include mq-down('sm') {
+  main { padding-block: $spacing-3; }
+  .page { padding-inline: $spacing-2; }
+}

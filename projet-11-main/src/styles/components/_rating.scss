@@ -1,0 +1,21 @@
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+.rating {
+	display: inline-flex;
+	gap: $spacing-1;
+    margin-top: $spacing-1;
+}
+
+.star {
+	font-size: 24px;
+	color: $muted-color;
+}
+
+.star--filled {
+	color: $secondary-color;
+}
+
+@include mq-down('sm') {
+	.star { font-size: 18px; }
+}

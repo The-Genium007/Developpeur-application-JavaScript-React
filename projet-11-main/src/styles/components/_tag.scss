@@ -1,0 +1,24 @@
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+.tag-container {
+    margin: $spacing-2 0;
+}
+
+.tag {
+    color: $primary-color;
+    background-color: $secondary-color;
+    padding: 2px $spacing-4;
+    border-radius: $radius-lg;
+    margin-right: $spacing-1;
+}
+
+@include mq-down('sm') {
+    .tag { 
+        padding: 2px $spacing-2; 
+        font-size: 0.85rem; 
+        display: flex;
+        flex-wrap: wrap;
+        gap: $spacing-2;
+    }
+}

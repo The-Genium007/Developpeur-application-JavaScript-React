@@ -1,0 +1,36 @@
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+.home-hero {
+  width: 100%;
+  margin-bottom: $spacing-4;
+  padding: $spacing-4;
+  background: url('src/assets/img/hero-aPropos.jpg') center/cover no-repeat;
+  background-color: rgba(0, 0, 0, 0.4);
+  background-blend-mode: multiply; 
+  border-radius: $radius-lg;
+  height: 223px;
+
+  @include mq-down('sm') {
+    padding: $spacing-3;
+    border-radius: $radius;
+    height: 160px;
+  }
+}
+
+.aPropos {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.drop-container {
+  width: 90%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: $spacing-3;
+
+  @include mq('lg') { width: 70%; }
+  @include mq-down('sm') { width: 100%; }
+}

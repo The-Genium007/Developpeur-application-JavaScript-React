@@ -1,0 +1,48 @@
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+.slider {
+    position: relative;
+}
+
+.picture {
+    width: 100%;
+    height: 415px;
+    object-fit: cover;
+    border-radius: $radius-lg;
+}
+
+.command {
+    .counter {
+        position: absolute;
+        bottom: 30px;
+        right: 50%;
+        color: $primary-color;
+
+    }
+    button {
+        position: absolute;
+        bottom: calc(50% - 80px);
+        border: 0;
+        background: none;
+        color: $primary-color;
+        font-size: 100px;
+        cursor: pointer;
+    }
+    .btn-right {
+        right: 0;
+    }
+}
+
+// Responsive tweaks
+@include mq-down('md') {
+    .picture { height: 300px; border-radius: $radius; }
+    .command {
+        .counter { bottom: 16px; right: 50%; transform: translateX(50%); }
+        button { bottom: calc(50% - 60px); font-size: 64px; }
+    }
+}
+@include mq-down('sm') {
+    .picture { height: 220px; }
+    .command button { bottom: calc(50% - 44px); font-size: 44px; }
+}

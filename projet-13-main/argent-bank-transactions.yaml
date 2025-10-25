@@ -1,0 +1,475 @@
+openapi: 3.0.3
+info:
+  title: Argent Bank - Transactions API (Phase 2 Proposal)
+  version: "0.1.0"
+  description: |
+    Proposition d'API pour la gestion des transactions bancaires dans Argent Bank.
+
+servers:
+  - url: http://localhost:3001
+
+tags:
+  - name: Transactions
+    description: Consultation et gestion des transactions d'un compte
+
+paths:
+  /accounts/{accountId}/transactions:
+    get:
+      tags: [Transactions]
+      summary: Lister les transactions d'un compte
+      description: |
+        Retourne les transactions d'un compte pour un mois donné (`month=YYYY-MM`).
+        Par défaut, si `month` n'est pas fourni, le mois courant est utilisé.
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/accountIdParam'
+        - $ref: '#/components/parameters/monthParam'
+        - $ref: '#/components/parameters/pageParam'
+        - $ref: '#/components/parameters/pageSizeParam'
+        - $ref: '#/components/parameters/fromParam'
+        - $ref: '#/components/parameters/toParam'
+        - $ref: '#/components/parameters/filterCategoryParam'
+        - $ref: '#/components/parameters/filterTypeParam'
+        - $ref: '#/components/parameters/minAmountParam'
+        - $ref: '#/components/parameters/maxAmountParam'
+      responses:
+        '200':
+          description: Liste des transactions du mois
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ListTransactionsResponse'
+              examples:
+                ok:
+                  value:
+                    data:
+                      - id: "b2b1a2b3-45c6-7890-abcd-ef0123456789"
+                        accountId: "acc_123"
+                        date: "2025-09-10T12:34:56Z"
+                        amount: -42.50
+                        currency: "EUR"
+                        description: "Déjeuner chez Bistro 12"
+                        category: "restaurants"
+                        type: "debit"
+                        status: "posted"
+                        notes: null
+                      - id: "c3c2d3e4-56d7-8901-bcde-f0123456789a"
+                        accountId: "acc_123"
+                        date: "2025-09-11T09:10:11Z"
+                        amount: 1500.00
+                        currency: "EUR"
+                        description: "Salaire"
+                        category: "income"
+                        type: "credit"
+                        status: "posted"
+                        notes: "Prime incluse"
+                    meta:
+                      page: 1
+                      pageSize: 25
+                      total: 2
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/ServerError'
+    post:
+      tags: [Transactions]
+      summary: Créer une transaction
+      description: |
+        Crée une nouvelle transaction sur le compte.
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/accountIdParam'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TransactionCreateInput'
+            examples:
+              create:
+                value:
+                  date: "2025-09-12T08:00:00Z"
+                  amount: -9.90
+                  currency: "EUR"
+                  description: "Café à emporter"
+                  category: "cafes"
+                  type: "debit"
+                  status: "posted"
+                  notes: "Café avant réunion"
+      responses:
+        '201':
+          description: Transaction créée
+          headers:
+            Location:
+              description: URL du nouvel objet
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Transaction'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/ServerError'
+
+  /accounts/{accountId}/transactions/{transactionId}:
+    get:
+      tags: [Transactions]
+      summary: Détail d'une transaction
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/accountIdParam'
+        - $ref: '#/components/parameters/transactionIdParam'
+      responses:
+        '200':
+          description: Objet transaction
+          headers:
+            ETag:
+              description: Version courante de la ressource
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Transaction'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/ServerError'
+    patch:
+      tags: [Transactions]
+      summary: Modifier partiellement une transaction
+      description: |
+        Met à jour partiellement une transaction (utiliser `PUT` si vous préférez l'upsert/replace).
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/accountIdParam'
+        - $ref: '#/components/parameters/transactionIdParam'
+        - $ref: '#/components/parameters/ifMatchHeader'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TransactionUpdateInput'
+            examples:
+              patch:
+                value:
+                  category: "groceries"
+                  notes: "Courses du week-end"
+      responses:
+        '200':
+          description: Transaction mise à jour
+          headers:
+            ETag:
+              description: Version courante de la ressource après mise à jour
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Transaction'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          description: Conflit de version (concurrence optimiste via ETag/If-Match)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '500':
+          $ref: '#/components/responses/ServerError'
+    delete:
+      tags: [Transactions]
+      summary: Supprimer une transaction
+      security:
+        - bearerAuth: []
+      parameters:
+        - $ref: '#/components/parameters/accountIdParam'
+        - $ref: '#/components/parameters/transactionIdParam'
+      responses:
+        '204':
+          description: Supprimée (aucun contenu)
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '500':
+          $ref: '#/components/responses/ServerError'
+
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+
+  parameters:
+    accountIdParam:
+      name: accountId
+      in: path
+      required: true
+      description: Identifiant du compte (fourni par Argent Bank)
+      schema:
+        type: string
+        example: "acc_123"
+    transactionIdParam:
+      name: transactionId
+      in: path
+      required: true
+      description: Identifiant de la transaction (UUID recommandé)
+      schema:
+        type: string
+        format: uuid
+        example: "b2b1a2b3-45c6-7890-abcd-ef0123456789"
+    monthParam:
+      name: month
+      in: query
+      required: false
+      description: Mois ciblé (format `YYYY-MM`). Défaut = mois courant côté serveur.
+      schema:
+        type: string
+        pattern: '^\d{4}-\d{2}$'
+        example: "2025-09"
+    pageParam:
+      name: page
+      in: query
+      required: false
+      description: Numéro de page (défaut 1)
+      schema:
+        type: integer
+        minimum: 1
+        default: 1
+    pageSizeParam:
+      name: pageSize
+      in: query
+      required: false
+      description: Nombre d'éléments par page (défaut 25, max 100)
+      schema:
+        type: integer
+        minimum: 1
+        maximum: 100
+        default: 25
+    fromParam:
+      name: from
+      in: query
+      required: false
+      description: Date/heure minimale (format ISO 8601)
+      schema:
+        type: string
+        format: date-time
+    toParam:
+      name: to
+      in: query
+      required: false
+      description: Date/heure maximale (format ISO 8601)
+      schema:
+        type: string
+        format: date-time
+    filterCategoryParam:
+      name: category
+      in: query
+      required: false
+      description: Filtrer par catégorie fonctionnelle
+      schema:
+        type: string
+    filterTypeParam:
+      name: type
+      in: query
+      required: false
+      description: Filtrer par type de transaction
+      schema:
+        type: string
+        enum: [debit, credit]
+    minAmountParam:
+      name: minAmount
+      in: query
+      required: false
+      description: Montant minimum (inclus)
+      schema:
+        type: number
+    maxAmountParam:
+      name: maxAmount
+      in: query
+      required: false
+      description: Montant maximum (inclus)
+      schema:
+        type: number
+    ifMatchHeader:
+      name: If-Match
+      in: header
+      required: false
+      description: ETag de la version connue du client (pour concurrence optimiste)
+      schema:
+        type: string
+
+  responses:
+    BadRequest:
+      description: Requête invalide
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+    Unauthorized:
+      description: Non authentifié (token manquant/expiré)
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+    Forbidden:
+      description: Accès interdit (compte ne vous appartient pas)
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+    NotFound:
+      description: Ressource introuvable
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+    ServerError:
+      description: Erreur interne serveur
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+
+  schemas:
+    Transaction:
+      type: object
+      required: [id, accountId, date, amount, currency, type, status]
+      properties:
+        id:
+          type: string
+          format: uuid
+        accountId:
+          type: string
+        date:
+          type: string
+          format: date-time
+          description: Date de comptabilisation
+        amount:
+          type: number
+          description: Négatif = débit, Positif = crédit
+        currency:
+          type: string
+          description: Code ISO-4217 (ex. EUR, USD)
+          example: "EUR"
+        description:
+          type: string
+          nullable: true
+        category:
+          type: string
+          nullable: true
+          description: Catégorie fonctionnelle (libre ou référentiel interne)
+          example: "groceries"
+        type:
+          type: string
+          enum: [debit, credit]
+        status:
+          type: string
+          enum: [pending, posted]
+        notes:
+          type: string
+          nullable: true
+          description: Informations supplémentaires ajoutées par l'utilisateur
+
+    TransactionCreateInput:
+      type: object
+      required: [date, amount, currency, type, status]
+      properties:
+        date:
+          type: string
+          format: date-time
+        amount:
+          type: number
+        currency:
+          type: string
+          example: "EUR"
+        description:
+          type: string
+          nullable: true
+        category:
+          type: string
+          nullable: true
+        type:
+          type: string
+          enum: [debit, credit]
+        status:
+          type: string
+          enum: [pending, posted]
+        notes:
+          type: string
+          nullable: true
+
+    TransactionUpdateInput:
+      type: object
+      description: Champs modifiables partiellement (PATCH)
+      properties:
+        date:
+          type: string
+          format: date-time
+        amount:
+          type: number
+        currency:
+          type: string
+          example: "EUR"
+        description:
+          type: string
+          nullable: true
+        category:
+          type: string
+          nullable: true
+        type:
+          type: string
+          enum: [debit, credit]
+        status:
+          type: string
+          enum: [pending, posted]
+        notes:
+          type: string
+          nullable: true
+
+    Error:
+      type: object
+      required: [code, message]
+      properties:
+        code:
+          type: string
+          example: "bad_request"
+        message:
+          type: string
+          example: "Paramètre 'month' invalide"
+        details:
+          type: object
+          nullable: true

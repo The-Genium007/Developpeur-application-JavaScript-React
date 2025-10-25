@@ -1,0 +1,33 @@
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+.dropdown {
+    width: 100%;
+    button {
+        cursor: pointer;
+        width: 100%;
+        padding: $spacing-1 $spacing-2;
+        background-color: $secondary-color;
+        border: none;
+        border-radius: $radius-sm;
+        color: $primary-color;
+        font-size: 24px;
+        display: flex;
+        justify-content: space-between;
+        text-transform: capitalize;
+    }
+}
+
+.answer {
+    padding: $spacing-2;
+    margin: 0;
+    ul{
+        margin: 0;
+        padding: 0 $spacing-2;
+    }
+}
+
+@include mq-down('sm') {
+    .dropdown button { font-size: 18px; padding: $spacing-1 $spacing-2; }
+    .answer { padding: $spacing-1 $spacing-2; }
+}

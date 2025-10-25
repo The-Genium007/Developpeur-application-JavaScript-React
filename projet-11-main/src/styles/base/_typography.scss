@@ -1,0 +1,31 @@
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+body {
+  background: $background-color;
+  color: $text-color;
+  font-family: $font-main;
+  font-size: $font-size-base;
+  line-height: 1.6;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  color: $primary-color;
+  font-family: $font-main;
+}
+
+h1 { @include fluid-type(1.8rem, 2.4rem); }
+h2 { @include fluid-type(1.4rem, 2rem); }
+h3 { @include fluid-type(1.2rem, 1.6rem); }
+
+a {
+  color: $secondary-color;
+  text-decoration: none;
+}

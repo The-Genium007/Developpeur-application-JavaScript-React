@@ -1,0 +1,65 @@
+@use '../variables' as *;
+@use '../mixins' as *;
+
+.account-summary {
+  background: #fff;
+  border-bottom: 1px solid #e5e7eb;
+  .summary-inner {
+    @include container-centered;
+    padding: 2rem 1rem;
+    text-align: center;
+  }
+  h2 { margin: 0; font-weight: 600; color: #2b2b2b; }
+  .balance { font-size: 2.4rem; font-weight: 700; margin-top: .25rem; }
+  .sub { color: #6b7280; font-size: .9rem; margin-top: .25rem; }
+}
+
+.transactions {
+  @include container-centered;
+  margin-top: 2rem;
+}
+
+.table {
+  border: 3px solid #C4D0DA;
+  background: #fff;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 60px 1fr 2fr 1fr 1fr;
+  gap: .5rem;
+  align-items: center;
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.row.head {
+  text-transform: uppercase;
+  color: #6b7280;
+  font-size: .8rem;
+  background: #f9fafb;
+  font-weight: 700;
+}
+
+.group .row { cursor: pointer; }
+
+.col.arrow { text-align: center; }
+.toggle { background: transparent; border: none; cursor: pointer; font-size: 1.1rem; color: #374151; }
+.toggle.open { color: #111827; }
+
+.details {
+  padding: 1rem 2rem 1.5rem 6rem;
+  display: grid;
+  gap: .65rem;
+  background: #f9fafb;
+}
+.detail { color: #374151; font-size: .95rem; display: flex; align-items: center; gap: .5rem; }
+.detail > span:first-child { width: 160px; color: #6b7280; }
+.detail .value { font-weight: 600; }
+.detail .icon { margin-left: .5rem; background: transparent; border: none; color: #111827; cursor: pointer; }
+.detail select, .detail input { border: 1px solid #d1d5db; border-radius: 4px; padding: .35rem .5rem; }
+
+@media (max-width: $break-md) {
+  .row { grid-template-columns: 40px 1fr 1.5fr .8fr .8fr; padding: .75rem 1rem; }
+  .details { padding-left: 4.5rem; }
+}

@@ -1,0 +1,11 @@
+@use 'variables' as *;
+
+// Fonction pour opacifier une couleur hex
+@function alpha($color, $alpha) {
+  @return rgba($color, $alpha);
+}
+
+// Espace utilitaire pour rem scale
+@function rem($px, $base: 16) {
+  @return ($px / $base) * 1rem;
+}

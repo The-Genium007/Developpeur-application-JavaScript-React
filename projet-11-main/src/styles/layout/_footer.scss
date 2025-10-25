@@ -1,0 +1,23 @@
+@use '../abstracts/variables' as *;
+@use '../abstracts/functions' as *;
+@use '../abstracts/mixins' as *;
+
+footer {
+  margin-top: auto;
+  padding-top: $spacing-6;
+  padding-bottom: $spacing-1;
+  background: #000;
+  color: white;
+  text-align: center;
+
+  img { 
+    height: 40px; 
+    margin-bottom: $spacing-1; 
+    margin-inline: auto; 
+  }
+
+  @include mq-down('sm') {
+    padding-top: $spacing-4;
+    img { height: 32px; }
+  }
+}

@@ -1,0 +1,21 @@
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+.home-hero {
+  margin-bottom: $spacing-4;
+  padding: $spacing-4;
+  background: url('src/assets/img/hero-bg.jpg') center/cover no-repeat;
+  background-color: rgba(0, 0, 0, 0.6);
+  background-blend-mode: multiply; 
+  border-radius: $radius-lg;
+  text-align: center;
+  h1 {
+    font-size: $font-size-hero
+  }
+
+  @include mq-down('sm') {
+    padding: $spacing-3;
+    border-radius: $radius;
+    h1 { font-size: 1.5rem; }
+  }
+}

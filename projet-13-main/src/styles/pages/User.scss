@@ -1,0 +1,40 @@
+/* Styles spécifiques éventuels à User; header/edit-button gérés dans Account.scss */
+@use '../variables' as *;
+
+.header {
+    h1 {
+        color: black;
+    }
+}
+
+.identity-container {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    input {
+        height: 10px;
+        width: 300px;
+        border: 2px solid #C4D0DA;
+        border-radius: 5px;
+        padding: 20px;
+        font-size: 20px;
+    }
+    button {
+        width: 200px;
+        background-color: white;
+        color: $color-bleu;
+        font-size: 16px;
+        border: 2px solid $color-bleu;
+    }
+    .left {
+        align-items: end;
+    }
+}
+
+.small-container {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
